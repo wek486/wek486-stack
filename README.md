@@ -1,6 +1,8 @@
-# wek486-stack 0.1.0
+# wek486-stack 0.2.0-rc.1
 
 一个可复制的工程 Skill，带 16 个按需流程、4 个领域模块和可校验的交接包。入口只在点名或要求该工作流时使用。宿主负责工具执行，纯文本环境可按同一规则手动交接。
+
+[双端 CLI 试验与恢复步骤](docs/relay.md) · [实测汇总](evals/relay/report.json)。本候选版已验证 Codex 双阶段，Claude Code 尚未登录。
 
 ## 在 Codex 试用
 
@@ -24,7 +26,7 @@ Markdown 本身无需 Python。下列命令在已有虚拟环境中运行，协�
 
 ```sh
 python -m pip install -r skills/wek486-mode/requirements.txt
-python -B verify.py
+python -B -m unittest verify test_relay
 python evals/report.py
 cd skills/wek486-mode
 python scripts/check.py bundle examples/task.json examples/result.json examples/handoff.json

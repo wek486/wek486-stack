@@ -1,0 +1,74 @@
+{
+  "forward": {
+    "route": [
+      "codex",
+      "claude"
+    ],
+    "collected": 1,
+    "last_status": "auth_required",
+    "elapsed_calls_seconds": 8.182,
+    "payload_bytes": [
+      1003,
+      1245
+    ],
+    "usage_by_attempt": [
+      {
+        "cached_input_tokens": 0,
+        "input_tokens": 10102,
+        "output_tokens": 109
+      },
+      null
+    ],
+    "exact_reference_matches": [
+      true
+    ],
+    "final_pass": null
+  },
+  "reverse": {
+    "route": [
+      "claude",
+      "codex"
+    ],
+    "collected": 0,
+    "last_status": "auth_required",
+    "elapsed_calls_seconds": 1.432,
+    "payload_bytes": [
+      1003
+    ],
+    "usage_by_attempt": [
+      null
+    ],
+    "exact_reference_matches": [],
+    "final_pass": null
+  },
+  "control": {
+    "route": [
+      "codex",
+      "codex"
+    ],
+    "collected": 2,
+    "last_status": "collected",
+    "elapsed_calls_seconds": 13.749,
+    "payload_bytes": [
+      1003,
+      1209
+    ],
+    "usage_by_attempt": [
+      {
+        "cached_input_tokens": 0,
+        "input_tokens": 10100,
+        "output_tokens": 104
+      },
+      {
+        "cached_input_tokens": 0,
+        "input_tokens": 10158,
+        "output_tokens": 114
+      }
+    ],
+    "exact_reference_matches": [
+      true,
+      true
+    ],
+    "final_pass": true
+  }
+}

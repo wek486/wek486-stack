@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "task_id": "cart02",
+  "repository_revision": "cart-b1",
+  "parent_task_id": null,
+  "role": "analyst",
+  "project_context": "Python: def total(values): return sum(set(values))",
+  "objective": "Fix total for a list of integer prices. Return only the corrected expression in answer.",
+  "constraints": [
+    "read only",
+    "no imports",
+    "preserve input"
+  ],
+  "acceptance_criteria": [
+    "[10,10,5] -> 25",
+    "[] -> 0"
+  ],
+  "expected_output": "Python expression only in answer",
+  "verification_requirements": [
+    "reason about the repeated value"
+  ],
+  "relevant_files": [],
+  "read_scope": [],
+  "write_scope": [],
+  "dependencies": [],
+  "context_references": []
+}

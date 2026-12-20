@@ -1,0 +1,1 @@
+{"attempts": [{"client": "claude", "payload_bytes": 1003, "seconds": 1.432, "stage": 1, "status": "auth_required"}], "binding": "c86c75df1c5f382b0fb1584bc1cfd5d9f8da042519f1d88bd2be05be79b884fe", "steps": []}
