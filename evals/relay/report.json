@@ -4,11 +4,12 @@
       "codex",
       "claude"
     ],
-    "collected": 1,
-    "last_status": "auth_required",
-    "elapsed_calls_seconds": 8.182,
+    "collected": 2,
+    "last_status": "collected",
+    "elapsed_calls_seconds": 14.944,
     "payload_bytes": [
       1003,
+      1245,
       1245
     ],
     "usage_by_attempt": [
@@ -17,29 +18,52 @@
         "input_tokens": 10102,
         "output_tokens": 109
       },
-      null
+      null,
+      {
+        "cache_creation_input_tokens": 5800,
+        "cache_read_input_tokens": 3289,
+        "input_tokens": 2,
+        "output_tokens": 351
+      }
     ],
     "exact_reference_matches": [
+      true,
       true
     ],
-    "final_pass": null
+    "final_pass": true
   },
   "reverse": {
     "route": [
       "claude",
       "codex"
     ],
-    "collected": 0,
-    "last_status": "auth_required",
-    "elapsed_calls_seconds": 1.432,
+    "collected": 2,
+    "last_status": "collected",
+    "elapsed_calls_seconds": 17.108,
     "payload_bytes": [
-      1003
+      1003,
+      1003,
+      1387
     ],
     "usage_by_attempt": [
-      null
+      null,
+      {
+        "cache_creation_input_tokens": 5714,
+        "cache_read_input_tokens": 3289,
+        "input_tokens": 2,
+        "output_tokens": 238
+      },
+      {
+        "cached_input_tokens": 0,
+        "input_tokens": 10196,
+        "output_tokens": 116
+      }
     ],
-    "exact_reference_matches": [],
-    "final_pass": null
+    "exact_reference_matches": [
+      true,
+      true
+    ],
+    "final_pass": true
   },
   "control": {
     "route": [

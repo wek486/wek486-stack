@@ -1,4 +1,4 @@
-# 0.2.0-rc.1 · 双端只读派发
+# 0.2.0 · 双端只读派发
 
 在项目根目录按 README 装好 jsonschema。脚本只发送明确指定的完整任务包，第二端额外收到首轮答案与举例。使用已登录的本机 CLI 及对应账户额度。每次一条任务，只支持自包含分析与建议，不读任务列出的文件，不应用代码。主控自行验证。两个进程没有共同聊天记录，但后者看得到提案，属于复审，不能当作盲评。
 
@@ -6,30 +6,42 @@
 
 Windows，codex-cli 0.151.0，Claude Code 2.1.201。输入 [cart02](../evals/cart02.json) 的计价表达式会错误去重。逐次耗时含启动至响应解析，不含暂停间隔。每条路线一次。参考实现来自已跑回归的 [C 组](../evals/C/cart.py)。评分只接受已知表达式 sum(values)，可能漏掉等价实现。绝不执行模型返回的代码。
 
-|顺序|首轮|复审|结论|
-|---|---|---|---|
-|Codex → Claude|6.758 秒，10102 输入，109 输出，命中参考|1.424 秒，auth_required|保留第一轮，等待登录|
-|Claude → Codex|1.432 秒，auth_required|未调用|无可用首轮结果|
-|Codex → Codex|7.159 秒，10100 输入，104 输出|6.590 秒，10158 输入，114 输出|两次均命中，复审 accept|
+|顺序|首轮成功调用|复审成功调用|成功调用合计|含认证失败|
+|---|---|---|---|---|
+|Codex → Claude|6.758 秒|6.762 秒|13.520 秒|14.944 秒|
+|Claude → Codex|5.362 秒|10.314 秒|15.676 秒|17.108 秒|
+|Codex → Codex|7.159 秒|6.590 秒|13.749 秒|13.749 秒|
 
-同端对照第一次用 --pause，再启动新进程续跑，第三次同命令显示已收两阶段，未新增调用。中间两次 PowerShell 参数展开错误被命令行拒绝，没有发送请求。合计输入 20258，输出 218，缓存输入 0。第二轮增加 6.590 秒，单例未发现首轮错误。保持简单任务单人执行，暂不扩展常驻调度、并行评审或额外模型选择层。该实验无法推断跨端成功率或一般性提速。缺失用量保留 null。每端原始计数口径独立。
+初次 Claude 认证失败分别耗时 1.424 和 1.432 秒。完成官方登录后，正向从第二阶段重启，沿用了原始 Codex 回包。反向从第一阶段重试，Claude 返回后暂停，换新进程交给 Codex。两条路线都再运行了一次，状态文件哈希未变，未重复调用。全部提案与复审均给出 sum(values)，复审均为 accept。主控复跑了本地参考实现的重复值、空列表与输入不变性检查。
 
-## 登录后接续
+|调用|发送字节|CLI 输入|缓存写入|缓存读取|输出|
+|---|---:|---:|---:|---:|---:|
+|正向 Codex|1003|10102|未记录|0|109|
+|正向 Claude|1245|2|5800|3289|351|
+|反向 Claude|1003|2|5714|3289|238|
+|反向 Codex|1387|10196|未记录|0|116|
 
-在终端执行 claude auth login，再用 claude auth status 确认已登录。不粘贴凭据。以下 PowerShell 示例将合成样本的原始记录复制到新的本地运行目录，保留原件。首次复制只做一次，后续重复使用同一个 $run。所有参数均从项目根目录解释。
+保留各 CLI 原始计数。Claude 的 input_tokens 只列 2，同时另报缓存创建与读取，不能解释为只用了两个输入 Token。发送字节指桥接器构造的 UTF-8 文本，不是网络流量。离线复核从任务与首轮的 progress、evidence 重建输入并核对字节数，另在测试中放置私有标记，确认未转发至模拟接收端。未审计提供商内部上下文。
+
+每条路线只有一个合成任务。第二轮没有纠正首轮答案，不能据此比较模型质量、推算稳定交接率或断定性能提升。保留简单任务单人执行，暂不扩展常驻调度或并行写入。
+
+## 复验和新任务
+
+从项目根目录运行离线检查，无需登录，不消耗调用额度。
 
 ```powershell
-$run = ".agent/relay-02"
-if (Test-Path $run) { throw "Use existing state directly or choose another directory" }
-New-Item -ItemType Directory -Force $run | Out-Null
-Copy-Item -Recurse evals/relay/forward,evals/relay/reverse,evals/relay/control $run
-$bridge = "skills/wek486-mode/scripts/relay.py"
-python -B $bridge evals/cart02.json "$run/forward" codex claude --retry --send
-python -B $bridge evals/cart02.json "$run/reverse" claude codex --retry --send
-python -B evals/relay_report.py $run
+python -B -m unittest verify test_relay
+python -B evals/relay_report.py
 ```
 
-正向只补 Claude 复审，反向从 Claude 提案开始。新任务另选空目录，不用 --retry。只在收件人和内容都获准后加 --send。需先审阅首轮时加 --pause，检查 state.json，去掉 --pause 再运行。默认每次 90 秒，--timeout 范围 1–600 秒。失败退出码 2，检查 attempts。进程被硬中断时先确认无活动写入者、检查本目录 running.lock 和 pending 状态，确认没有在途请求才移除失效锁并显式重试。请求已经送出却未收到回执时，重试可能重复计费。
+如需重新实测，请使用已登录且获授权的两个 CLI。以下命令会消耗账户额度，使用全新目录，避免变更归档。两次命令之间可以退出终端并检查 state.json。反向测试交换两个客户端名称并换一个新目录。
+
+```powershell
+python -B skills/wek486-mode/scripts/relay.py evals/cart02.json .agent/run01 codex claude --pause --send
+python -B skills/wek486-mode/scripts/relay.py evals/cart02.json .agent/run01 codex claude --send
+```
+
+恢复时复用原任务、目录与顺序。只在收件人和内容都获准后加 --send。需先审阅首轮时加 --pause，检查 state.json，去掉 --pause 再运行。默认每次 90 秒，--timeout 范围 1–600 秒。失败退出码 2，检查 attempts。进程被硬中断时先确认无活动写入者、检查本目录 running.lock 和 pending 状态，确认没有在途请求才移除失效锁并显式重试。请求已经送出却未收到回执时，重试可能重复计费。
 
 ## 边界和复核
 

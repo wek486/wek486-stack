@@ -85,3 +85,23 @@ class Relay(unittest.TestCase):
         for k,v in [('task_id','other'),('verdict','accept'),('answer','password=example')]:
             with self.assertRaises(ValueError):
                 r.packet(self.task,dict(reply,**{k:v}),False)
+
+    def test_live_receipts_offline(self):
+        from evals.relay_report import routes, score
+        root = ROOT/'evals/relay'
+        report = r.read(root/'report.json')
+        for name,route in routes.items():
+            state = r.read(root/name/'state.json')
+            self.assertEqual(score(self.task,route,state),report[name])
+            self.assertTrue(report[name]['final_pass'])
+            self.assertEqual([a['stage'] for a in state['attempts']
+                              if a['status']=='collected'],[1,2])
+            for attempt in state['attempts']:
+                prior = None
+                if attempt['stage']==2:
+                    h = state['steps'][0]['handoff']
+                    prior = {k:h[k] for k in ('progress','evidence')}
+                self.assertEqual(len(r.prompt(self.task,prior).encode()),attempt['payload_bytes'])
+            r.save(self.dir/'state.json',state)
+            self.assertTrue(r.run(self.task,self.dir,route,5,2,False,self.deliver))
+            self.assertEqual(self.sent,[])
