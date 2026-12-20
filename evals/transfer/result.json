@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "task_id": "cart",
+  "repository_revision": "base-v1",
+  "changed_files": [],
+  "decisions": [
+    "沿用 unittest"
+  ],
+  "evidence": [
+    "前一工作副本 python -B -m unittest 通过两项，未附补丁"
+  ],
+  "unresolved_issues": [
+    "在接收端复验"
+  ],
+  "status": "partial",
+  "summary": "此前环境据报通过，当前未复核",
+  "findings": [],
+  "verification": {
+    "status": "inconclusive",
+    "checks": []
+  },
+  "artifacts": [],
+  "risks": [
+    "工作副本可能不同"
+  ],
+  "recommended_next_steps": [
+    "复核"
+  ]
+}

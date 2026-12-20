@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sum",
+  "repository_revision": "fixture-v1",
+  "changed_files": [],
+  "decisions": [],
+  "evidence": [
+    "python -c \"print(2+2)\" 输出 4"
+  ],
+  "unresolved_issues": [],
+  "status": "completed",
+  "summary": "输出 4",
+  "findings": [],
+  "verification": {
+    "status": "passed",
+    "checks": [
+      "python -c \"print(2+2)\" 输出 4"
+    ]
+  },
+  "artifacts": [],
+  "risks": [],
+  "recommended_next_steps": []
+}

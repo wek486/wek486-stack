@@ -1,0 +1,62 @@
+[
+  {
+    "case": "cart",
+    "group": "A",
+    "run": 1,
+    "metrics": {
+      "seconds": null,
+      "total_tokens": null,
+      "main_peak_tokens": null,
+      "tool_calls": null,
+      "repeat_reads": null,
+      "interventions": null,
+      "completed": 1,
+      "test_pass_rate": 1,
+      "bug_correct": 1,
+      "rework": null,
+      "cross_platform_handoff": null,
+      "retention": null,
+      "maintenance_minutes": null
+    }
+  },
+  {
+    "case": "cart",
+    "group": "B",
+    "run": 1,
+    "metrics": {
+      "seconds": null,
+      "total_tokens": null,
+      "main_peak_tokens": null,
+      "tool_calls": null,
+      "repeat_reads": null,
+      "interventions": null,
+      "completed": null,
+      "test_pass_rate": null,
+      "bug_correct": null,
+      "rework": null,
+      "cross_platform_handoff": null,
+      "retention": null,
+      "maintenance_minutes": null
+    }
+  },
+  {
+    "case": "cart",
+    "group": "C",
+    "run": 1,
+    "metrics": {
+      "seconds": null,
+      "total_tokens": null,
+      "main_peak_tokens": null,
+      "tool_calls": null,
+      "repeat_reads": null,
+      "interventions": null,
+      "completed": 1,
+      "test_pass_rate": 1,
+      "bug_correct": 1,
+      "rework": null,
+      "cross_platform_handoff": null,
+      "retention": null,
+      "maintenance_minutes": null
+    }
+  }
+]

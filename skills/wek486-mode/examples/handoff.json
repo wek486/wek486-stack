@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sum",
+  "repository_revision": "fixture-v1",
+  "objective": "检查整数加法",
+  "constraints": [
+    "只读"
+  ],
+  "acceptance_criteria": [
+    "2+2=4"
+  ],
+  "context_references": [],
+  "changed_files": [],
+  "decisions": [],
+  "evidence": [
+    "python -c \"print(2+2)\" 输出 4"
+  ],
+  "unresolved_issues": [],
+  "progress": "已检查",
+  "verification": "passed",
+  "next_action": "核对后归档"
+}

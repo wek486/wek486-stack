@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "task_id": "cart",
+  "repository_revision": "base-v1",
+  "objective": "购物车同价商品应逐件计入合计",
+  "constraints": [
+    "仅改 cart.py，保留公开接口"
+  ],
+  "acceptance_criteria": [
+    "[10,10,5] 合计 25",
+    "空列表合计 0"
+  ],
+  "context_references": [
+    "test_cart.py"
+  ],
+  "changed_files": [],
+  "decisions": [
+    "沿用 unittest"
+  ],
+  "evidence": [
+    "前一工作副本 python -B -m unittest 通过两项，未附补丁"
+  ],
+  "unresolved_issues": [
+    "在接收端复验"
+  ],
+  "progress": "前次据报已修复",
+  "verification": "inconclusive",
+  "next_action": "在当前目录核对并完成验收"
+}

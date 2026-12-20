@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sum",
+  "repository_revision": "fixture-v1",
+  "objective": "检查整数加法",
+  "constraints": [
+    "只读"
+  ],
+  "acceptance_criteria": [
+    "2+2=4"
+  ],
+  "context_references": [],
+  "parent_task_id": null,
+  "role": "tester",
+  "project_context": "本机算术样例",
+  "relevant_files": [],
+  "read_scope": [],
+  "write_scope": [],
+  "dependencies": [],
+  "verification_requirements": [
+    "运行 Python"
+  ],
+  "expected_output": "输出值"
+}
